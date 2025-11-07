@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abu Hassan</title>
+
+    <!-- ملف التنسيقات -->
+    <link rel="stylesheet" href="./Style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Saira:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+    <!-- مكتبة EmailJS -->
+    <script type="text/javascript" src="https://cdn.emailjs.com/dist/email.min.js"></script>
+</head>
+<body>
+
+<!-- هيدر الموقع -->
+<header id="home">
+    <div id="navbar">
+        <img src="./بلك/logo.JPG" alt="blok logo">
+        <nav>
+            <ul>
+                <li><a href="#home" lang="en">Home</a></li>
+                <li><a href="#about" lang="en">About</a></li>
+                <li><a href="#gallery" lang="en">Gallery</a></li>
+                <li><a href="#contact" lang="en">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="content">
+        <h1>مرحباً بكم في <span class="primary-text">Abu Hassan</span> للطوب الخرساني</h1>
+        <p>هنا يمكنك أن تجد الجودة</p>
+        <a href="#booking" class="btn btn-primary">احجز الآن</a>
+    </div>
+</header>
+
+<main>
+    <!-- قسم عن المصنع -->
+    <section id="about">
+        <div class="container">
+            <div class="title">
+                <h2>تاريخ المصنع</h2>
+                <p>أكثر من 8+ سنوات من الخبرة</p>
+            </div>
+            <div class="about-content">
+                <div class="text-box">
+                    <p>تأسس عام 2017 كأول مصنع طوب خرساني في منطقة الخناق بمدينة دنقلا</p>
+                    <a href="#" class="btn btn-secondary" lang="en">LEARN MORE</a>
+                </div>
+                <img src="./بلك/about.JPG" alt="blok">
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم العروض -->
+    <section id="Offers">
+        <div class="container">
+            <div class="title">
+                <h2>للعروض المميزة</h2>
+                <p>أكثر من 8+ سنوات من الخبرة</p>
+            </div>
+            <div class="offers-itemms">
+                <div class="card">
+                    <img src="./بلك/ofer2.JPG" alt="slots bricks">
+                    <h3 lang="en">Slots Bricks</h3>
+                    <p>طوب مثل الصخر</p>
+                    <p><del>$1600.00</del><span class="primary-text">$1500.00</span></p>
+                    <a href="#" class="order-btn">اطلب الآن</a>
+                </div>
+                <div class="card">
+                    <img src="./بلك/ofer3.JPG" alt="3 slots bricks">
+                    <h3 lang="en">Slots Bricks Offer</h3>
+                    <p>عرض خاص</p>
+                    <p><del>$1600.00</del><span class="primary-text">$1480.00</span></p>
+                    <a href="#" class="order-btn">اطلب الآن</a>
+                </div>
+                <div class="card">
+                    <img src="./بلك/ofer5.jpg" alt="slots bricks delivery">
+                    <h3 lang="en">Slots Bricks Delivery</h3>
+                    <p>استمتع بعرض الترحيل علينا أينما تكون</p>
+                    <p><del>$300.00</del><span class="primary-text">$250.00</span></p>
+                    <a href="#" class="order-btn">اطلب الآن</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المعرض -->
+    <section id="gallery">
+        <div class="container">
+            <div class="title">
+                <h2>معرض الصور</h2>
+                <p>ألقِ نظرة على أعمالنا وجودتنا العالية</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="./بلك/galary.jpg" alt="Gallery Image 1"></div>
+                <div class="gallery-item"><img src="./بلك/galar2.jpg" alt="Gallery Image 2"></div>
+                <div class="gallery-item"><img src="./بلك/galary3.JPG" alt="Gallery Image 3"></div>
+            </div>
+        </div>
+        <div id="lightbox" class="lightbox">
+            <span class="close">&times;</span>
+            <img class="lightbox-content" id="lightbox-img">
+        </div>
+    </section>
+
+    <!-- قسم الحجز -->
+    <section id="booking">
+        <div class="container">
+            <h2>احجز الآن</h2>
+            <form id="booking-form">
+                <input type="text" name="name" placeholder="الاسم" required>
+                <input type="email" name="email" placeholder="الإيميل" required>
+                <input type="tel" name="phone" placeholder="رقم الهاتف" required>
+                <textarea name="message" placeholder="رسالتك" required></textarea>
+                <button type="submit">احجز الآن</button>
+            </form>
+        </div>
+    </section>
+</main>
+
+<!-- الفوتر -->
+<footer id="contact">
+    <h3>مصنع أبو حسن للطوب الخرساني</h3>
+    <p><span class="footer-icon">&#x1F4CD;</span> العنوان: دنقلا، الخناق - شمال المدارس</p>
+    <p><span class="footer-icon">&#x260E;</span> رقم الهاتف: 011471708</p>
+</footer>
+
+<!-- JS -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const galleryItems = document.querySelectorAll('.gallery-item img');
+    const closeBtn = document.querySelector('.lightbox .close');
+
+    galleryItems.forEach(img => {
+        img.addEventListener('click', () => {
+            lightbox.style.display = 'flex';
+            lightboxImg.src = img.src;
+        });
+    });
+
+    closeBtn.addEventListener('click', () => {
+        lightbox.style.display = 'none';
+    });
+
+    lightbox.addEventListener('click', e => {
+        if (e.target === lightbox) lightbox.style.display = 'none';
+    });
+
+    // EmailJS
+    emailjs.init('KIG3LPYFnAN1HAZ90'); // ضع المفتاح العام الخاص بك هنا
+
+    document.getElementById('booking-form').addEventListener('submit', function(e){
+        e.preventDefault();
+
+        const serviceID = 'service_2ffffu9';
+        const templateID = 'template_s8mygf9';
+
+        emailjs.sendForm(serviceID, templateID, this)
+        .then(() => {
+            alert('تم إرسال الحجز بنجاح!');
+            this.reset();
+        }, (error) => {
+            alert('حدث خطأ: ' + JSON.stringify(error));
+        });
+    });
+});
+</script>
+
+</body>
+</html>
